@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPN Config Naming</title>
+    <style>
+        :root {
+            --bg-color: #0b1c1a;
+            --panel-bg: #112b28;
+            --border-color: #1e3f3a;
+            --text-main: #e0f2f1;
+            --text-muted: #7a9e98;
+            --accent-green: #3bfcb1;
+            --accent-green-hover: #2bd695;
+            --input-bg: #0d2421;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--panel-bg);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .header-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+        }
+
+        .ip-info {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .main-panel {
+            background: var(--panel-bg);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .dynamic-section {
+            background: var(--input-bg);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .section-header {
+            font-size: 13px;
+            color: var(--accent-green);
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .input-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--panel-bg);
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-item textarea, .input-item input[type="text"] {
+            flex: 1;
+            padding: 8px 10px;
+            font-size: 13px;
+            background: var(--bg-color);
+            min-height: 40px;
+            resize: vertical;
+            font-family: monospace;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .input-item textarea:focus, .input-item input[type="text"]:focus {
+            border-color: var(--accent-green);
+        }
+
+        .input-item .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .input-item .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent-green);
+            cursor: pointer;
+        }
+
+        .start-number-input {
+            width: 50px !important;
+            min-height: 30px !important;
+            padding: 4px 6px !important;
+            font-size: 12px !important;
+            text-align: center;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .start-number-input:focus {
+            border-color: var(--accent-green);
+        }
+
+        .btn-remove {
+            background: transparent;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .btn-remove:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-add {
+            background: transparent;
+            border: 1px dashed var(--accent-green);
+            color: var(--accent-green);
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .btn-add:hover {
+            background: rgba(59, 252, 177, 0.1);
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #000;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-green-hover);
+        }
+
+        .btn-badge {
+            background: rgba(59, 252, 177, 0.1);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .btn-badge:hover {
+            background: rgba(59, 252, 177, 0.2);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-row .btn {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -10px;
+            margin-bottom: 5px;
+            gap: 8px;
+        }
+
+        .result-box {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 80px;
+            font-family: monospace;
+            font-size: 13px;
+            color: var(--text-muted);
+            word-break: break-all;
+            white-space: pre-wrap;
+        }
+
+        label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        #file-input {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="header-title">
+            <div class="header-icon">⇄</div>
+            VPN Config Naming
+        </div>
+        <div class="ip-info">Ваш IP: <span id="user-ip">91.79.xxx.xxx</span> 👁</div>
+    </div>
+
+    <div class="main-panel">
+        
+        <div class="dynamic-section">
+            <div class="section-header">
+                <span>URL-ключи</span>
+                <span id="keys-count">1 шт.</span>
+            </div>
+            <div id="keys-list">
+                <div class="input-item">
+                    <textarea class="key-input" placeholder="Вставьте ссылки (vless, trojan, vmess, shadowsocks, hysteria и т.д.) — по одной на строку"></textarea>
+                    <button class="btn-remove" title="Удалить">✕</button>
+                </div>
+            </div>
+            <button class="btn-add" id="btn-add-key">➕ Добавить ещё ключ</button>
+            
+            <input type="file" id="file-input" accept=".txt,.json,.conf,.log">
+            <button class="btn-add" id="btn-load-file" style="border-color: #7a9e98; color: #7a9e98;">📂 Загрузить из файла</button>
+        </div>
+
+        <div class="dynamic-section">
+            <div class="section-header">
+                <span>Названия для ключей</span>
+                <span id="names-count">1 шт.</span>
+            </div>
+            <div id="names-list">
+                <div class="input-item">
+                    <input type="text" class="name-input" placeholder="Введите название (например: 🇩🇪Германия)">
+                    <label class="checkbox-group">
+                        <input type="checkbox" class="name-number" checked>
+                        №
+                    </label>
+                    <input type="number" class="start-number-input" placeholder="0" value="">
+                    <button class="btn-remove" title="Удалить">✕</button>
+                </div>
+            </div>
+            <button class="btn-add" id="btn-add-name">➕ Добавить ещё название</button>
+        </div>
+
+        <div class="badge-container">
+            <button class="btn btn-badge" id="btn-clear">🗑 Очистить</button>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-primary" id="btn-apply">🏷 Применить</button>
+            <button class="btn" id="btn-copy">📋 Копировать</button>
+        </div>
+        
+        <div class="btn-row">
+            <button class="btn" id="btn-to-input">→ В «Ввод»</button>
+            <button class="btn" id="btn-share">📤 Поделиться</button>
+        </div>
+
+        <div>
+            <label>Результат</label>
+            <div class="result-box" id="naming-result">Переименованные ключи появятся здесь...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const keysList = document.getElementById('keys-list');
+    const namesList = document.getElementById('names-list');
+    const keysCount = document.getElementById('keys-count');
+    const namesCount = document.getElementById('names-count');
+    
+    const btnAddKey = document.getElementById('btn-add-key');
+    const btnAddName = document.getElementById('btn-add-name');
+    const fileInput = document.getElementById('file-input');
+    const btnLoadFile = document.getElementById('btn-load-file');
+
+    function updateCounts() {
+        keysCount.textContent = `${keysList.querySelectorAll('.input-item').length} шт.`;
+        namesCount.textContent = `${namesList.querySelectorAll('.input-item').length} шт.`;
+    }
+
+    // --- ВАЖНО: фокус ставим СИНХРОННО, без setTimeout ---
+    // На мобильных браузерах только синхронный вызов внутри обработчика клика работает
+
+    function addKeyField(value = '') {
+        const newItem = document.createElement('div');
+        newItem.className = 'input-item';
+        newItem.innerHTML = `
+            <textarea class="key-input" placeholder="Вставьте ссылки (vless, trojan, vmess, shadowsocks, hysteria и т.д.) — по одной на строку">${value}</textarea>
+            <button class="btn-remove" title="Удалить">✕</button>
+        `;
+        
+        newItem.querySelector('.btn-remove').addEventListener('click', () => {
+            if (keysList.querySelectorAll('.input-item').length > 1) {
+                newItem.remove();
+                updateCounts();
+            } else {
+                newItem.querySelector('.key-input').value = '';
+            }
+        });
+
+        keysList.appendChild(newItem);
+        updateCounts();
+        return newItem;
+    }
+
+    function addNameField(label = '') {
+        const newItem = document.createElement('div');
+        newItem.className = 'input-item';
+        newItem.innerHTML = `
+            <input type="text" class="name-input" value="${label}" placeholder="Введите название (например: 🇩🇪Германия)">
+            <label class="checkbox-group">
+                <input type="checkbox" class="name-number" checked>
+                №
+            </label>
+            <input type="number" class="start-number-input" placeholder="0" value="">
+            <button class="btn-remove" title="Удалить">✕</button>
+        `;
+        
+        newItem.querySelector('.btn-remove').addEventListener('click', () => {
+            if (namesList.querySelectorAll('.input-item').length > 1) {
+                newItem.remove();
+                updateCounts();
+            } else {
+                newItem.querySelector('.name-input').value = '';
+            }
+        });
+
+        namesList.appendChild(newItem);
+        updateCounts();
+        return newItem;
+    }
+
+    document.querySelectorAll('#keys-list .btn-remove').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (keysList.querySelectorAll('.input-item').length > 1) {
+                this.closest('.input-item').remove();
+                updateCounts();
+            } else {
+                this.closest('.input-item').querySelector('.key-input').value = '';
+            }
+        });
+    });
+
+    document.querySelectorAll('#names-list .btn-remove').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (namesList.querySelectorAll('.input-item').length > 1) {
+                this.closest('.input-item').remove();
+                updateCounts();
+            } else {
+                this.closest('.input-item').querySelector('.name-input').value = '';
+            }
+        });
+    });
+
+    // --- Автофокус: синхронный вызов сразу после добавления ---
+    btnAddKey.addEventListener('click', () => {
+        const newItem = addKeyField(''); 
+        const textarea = newItem.querySelector('.key-input');
+        // Синхронный фокус — работает на мобильных
+        textarea.focus();
+        // Принудительный вызов click() для мобильных браузеров
+        textarea.click();
+        // Прокрутка к элементу (не сломает фокус)
+        newItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    btnAddName.addEventListener('click', () => {
+        const newItem = addNameField(''); 
+        const input = newItem.querySelector('.name-input');
+        input.focus();
+        input.click();
+        newItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    btnLoadFile.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            const content = event.target.result;
+            keysList.innerHTML = '';
+            addKeyField(content);
+            updateCounts();
+        };
+        reader.readAsText(file);
+        fileInput.value = '';
+    });
+
+    document.getElementById('btn-apply').addEventListener('click', () => {
+        const keyItems = keysList.querySelectorAll('.key-input');
+        const nameItems = namesList.querySelectorAll('.input-item');
+        const resultBox = document.getElementById('naming-result');
+
+        let allKeys = [];
+        keyItems.forEach(textarea => {
+            const val = textarea.value.trim();
+            if (val) {
+                val.split('\n').map(l => l.trim()).filter(l => l !== '').forEach(line => {
+                    allKeys.push(line);
+                });
+            }
+        });
+
+        if (allKeys.length === 0) {
+            resultBox.textContent = 'Пожалуйста, вставьте хотя бы одну ссылку.';
+            return;
+        }
+
+        let allLabels = [];
+        nameItems.forEach(item => {
+            const text = item.querySelector('.name-input').value.trim();
+            const addNumber = item.querySelector('.name-number').checked;
+            const startNumberVal = item.querySelector('.start-number-input').value.trim();
+            
+            if (text) {
+                allLabels.push({ 
+                    text, 
+                    addNumber, 
+                    startNumber: startNumberVal ? parseInt(startNumberVal) : null 
+                });
+            }
+        });
+
+        if (allLabels.length === 0) {
+            resultBox.textContent = 'Пожалуйста, добавьте хотя бы одно название.';
+            return;
+        }
+
+        let resultLines = [];
+        let globalCounter = 1;
+
+        allKeys.forEach((line, index) => {
+            const labelData = allLabels[index % allLabels.length];
+            
+            let newLabel = labelData.text;
+            if (labelData.addNumber) {
+                let num = labelData.startNumber !== null ? labelData.startNumber : globalCounter;
+                newLabel += ` №${num}`;
+                globalCounter++;
+            }
+
+            const hashIndex = line.indexOf('#');
+            
+            if (hashIndex !== -1) {
+                const urlPart = line.substring(0, hashIndex);
+                resultLines.push(`${urlPart}#${newLabel}`);
+            } else {
+                resultLines.push(`${line}#${newLabel}`);
+            }
+        });
+
+        resultBox.textContent = resultLines.join('\n');
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', () => {
+        const resultText = document.getElementById('naming-result').textContent;
+        if (resultText && resultText !== 'Переименованные ключи появятся здесь...') {
+            navigator.clipboard.writeText(resultText).then(() => {
+                const btn = document.getElementById('btn-copy');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ Скопировано';
+                setTimeout(() => btn.innerHTML = originalText, 2000);
+            });
+        }
+    });
+
+    document.getElementById('btn-to-input').addEventListener('click', () => {
+        const resultText = document.getElementById('naming-result').textContent;
+        if (resultText && resultText !== 'Переименованные ключи появятся здесь...') {
+            keysList.innerHTML = '';
+            addKeyField(resultText);
+            updateCounts();
+        }
+    });
+
+    document.getElementById('btn-share').addEventListener('click', async () => {
+        const resultText = document.getElementById('naming-result').textContent;
+        if (!resultText || resultText === 'Переименованные ключи появятся здесь...') {
+            alert('Сначала нажмите «Применить», чтобы получить результат.');
+            return;
+        }
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}-${String(now.getMinutes()).padStart(2,'0')}`;
+        const fileName = `vpn_keys_${dateStr}.txt`;
+
+        const file = new File([resultText], fileName, { type: 'text/plain' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({
+                    files: [file],
+                    title: 'VPN Keys',
+                    text: 'Переименованные VPN-ключи'
+                });
+                return;
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    console.error('Ошибка шаринга:', err);
+                }
+                return;
+            }
+        }
+
+        const blob = new Blob([resultText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+        keysList.innerHTML = '';
+        addKeyField(''); 
+        
+        namesList.innerHTML = '';
+        addNameField(''); 
+        
+        document.getElementById('naming-result').textContent = 'Переименованные ключи появятся здесь...';
+        
+        updateCounts();
+    });
+
+    setTimeout(() => {
+        document.getElementById('user-ip').textContent = '91.79.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255);
+    }, 500);
+</script>
+
+</body>
+</html>
